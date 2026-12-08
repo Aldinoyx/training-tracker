@@ -5,3 +5,4 @@ venv/
 aldin_app.py
 test.py
 *.sql
+/data/
