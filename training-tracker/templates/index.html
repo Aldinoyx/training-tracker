@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Training Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>TRAINING TRACKER</header>
+
+    <main>
+        <h1>Min treningslogg</h1>
+        <p>Hold oversikt over treningen din.</p>
+
+        <div class="statistikk">
+            <div class="kort">
+                <p>Treningsøkter</p>
+                <h2>{{ treninger|length }}</h2>
+            </div>
+
+            <div class="kort">
+                <p>Treningsminutter</p>
+                <h2>{{ totalt }}</h2>
+            </div>
+        </div>
+
+        <div class="kort">
+            <h2>Legg til trening</h2>
+
+            <form method="POST">
+                <label>Treningstype</label>
+
+                <select name="trening">
+                    <option>Fotball</option>
+                    <option>Kampsport</option>
+                    <option>Styrketrening</option>
+                    <option value="Loping">Løping</option>
+                </select>
+
+                <label>Antall minutter</label>
+
+                <input type="number" name="minutter" min="1" required>
+
+                <button>Legg til trening</button>
+            </form>
+        </div>
+
+        <div class="kort">
+            <h2>Treningshistorikk</h2>
+
+            {% for trening in treninger %}
+
+            <div class="trening">
+                <div>
+                    <h3>{{ trening[1] }}</h3>
+                    <p>{{ trening[2] }} minutter</p>
+                </div>
+
+                <form action="/delete/{{ trening[0] }}" method="POST">
+                    <button class="slett">Slett</button>
+                </form>
+            </div>
+
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>

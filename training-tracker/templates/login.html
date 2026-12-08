@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Logg inn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Logg inn</h1>
+
+    <form method="POST">
+
+        <label>E-post</label>
+        <input type="email" name="email" required>
+
+        <label>Passord</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Logg inn</button>
+
+    </form>
+
+    <p>Har du ikke konto?</p>
+    <a href="/register">Opprett konto</a>
+
+</body>
+</html>

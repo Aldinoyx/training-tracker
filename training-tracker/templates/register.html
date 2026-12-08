@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Opprett konto</h1>
+
+    <form method="POST">
+        <label>Navn</label>
+        <input type="text" name="name" required>
+
+        <label>E-post</label>
+        <input type="email" name="email" required>
+
+        <label>Passord</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Opprett konto</button>
+    </form>
+
+</body>
+<a href="/register">Opprett konto</a>
+</html>
